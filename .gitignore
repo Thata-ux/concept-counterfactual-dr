@@ -1,0 +1,10 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pt
+*.npy
+# dataset images and panels that show them
+*.jpg
+*.jpeg
+*.tif
+fig_contoh*.png
+

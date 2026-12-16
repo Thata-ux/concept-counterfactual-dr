@@ -1,0 +1,10 @@
+numpy
+pandas
+scipy
+matplotlib
+opencv-python-headless
+
+# Notebooks only (preinstalled on Kaggle)
+scikit-learn
+torch
+torchvision

@@ -1,0 +1,8 @@
+hypothesis,data,bootstrap 99% CI,t 99% CI,supported,supported (t)
+H1,Messidor-2,"-0.251 [-0.337, -0.160]","-0.251 [-0.420, -0.081]",True,True
+H1,DDR,"-0.139 [-0.176, -0.103]","-0.139 [-0.196, -0.081]",True,True
+H2,DDR segmentation,"-0.002 [-0.006, 0.003]","-0.002 [-0.010, 0.006]",True,True
+H3,DDR,"0.534 [0.404, 0.688]","0.534 [0.231, 0.838]",False,False
+H4,Messidor-2,"0.152 [0.084, 0.220]","0.152 [0.013, 0.292]",False,False
+H4,DDR,"0.148 [0.093, 0.204]","0.148 [0.033, 0.263]",False,False
+H5,DDR segmentation,"0.019 [0.011, 0.029]","0.019 [0.006, 0.033]",False,False
