@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2
+
+- Added notebook 07, its per-image results (`results/stage4`) and `analysis/additional_tables.py`. These analyses were designed after the main results were known and are exploratory.
+- Updated Figures 1 and 2 and the title. No earlier result changed.
+
 ## 1.1
 
 - **Fixed:** the lesion-mask loader took the maximum over all channels. A mask stored with an alpha channel was therefore read as "lesion everywhere". The loader now ignores the alpha channel.

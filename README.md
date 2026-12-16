@@ -1,8 +1,8 @@
-# More realistic but not better localized
+# More realistic does not mean better localized
 
-Code and per-image results for *"More realistic but not better localized: why concept-based counterfactuals leave lesion alignment unchanged in diabetic retinopathy"*.
+Code and per-image results for *"More Realistic Does Not Mean Better Localized: An Audit of Concept-Based Counterfactual Explanations in Diabetic Retinopathy"*.
 
-The study asks whether making concept-based counterfactuals more realistic also brings their evidence maps closer to expert lesion annotations. In the primary analysis (ResNet-50, K = 8, five seeds) it did not: the counterfactuals moved closer to real images, while lesion alignment stayed equivalent within ±0.02 AUROC.
+The study asks whether making concept-based counterfactuals more realistic also brings their evidence maps closer to expert lesion annotations. In the primary analysis (ResNet-50, K = 8, five seeds) it did not: the counterfactuals moved closer to real images, while lesion alignment stayed equivalent within ±0.02 AUROC. Exploratory analyses show that the concept maps left little room for improvement in ResNet-50 and more in DenseNet-121.
 
 ## Quick start: recreate the tables and figures
 
@@ -10,7 +10,8 @@ No GPU and no images are needed. The per-image results are in `results/`.
 
 ```bash
 pip install -r requirements.txt
-python analysis/make_tables.py     # tables/*.csv: Tables 3-7 and the mechanism predictions
+python analysis/make_tables.py     # tables/*.csv: Tables 3-6, 8 and 10, and the mechanism predictions
+python analysis/additional_tables.py   # exploratory Tables 7, 9 and A.1
 python analysis/make_figures.py    # figures/: Figures 1-4
 ```
 
@@ -26,6 +27,7 @@ The notebooks were run on Kaggle with a T4 GPU. Each one finds its input files b
 | `04_densenet121_extra_seeds` | DenseNet-121 seeds 3 and 4, same protocol | All datasets |
 | `05_check_lesion_masks` | Reports mask files with an alpha channel (no GPU) | IDRiD segmentation |
 | `06_figure2_idrid` | Maps and images for Figure 2; checks them against stage 2 | EyePACS, APTOS 2019, IDRiD; output of 01 |
+| `07_additional_analyses` | Exploratory analyses added after the main results (stage 4) | All datasets; outputs of 01, 02 and 04 |
 
 Comments in the notebooks are in Indonesian. The hypotheses are translated in [docs/PRESPECIFIED_HYPOTHESES.md](docs/PRESPECIFIED_HYPOTHESES.md), and the result keys in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
 

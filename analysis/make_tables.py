@@ -1,4 +1,4 @@
-"""Recreate Tables 3-7 and the mechanism predictions from the per-image results. Output: tables/*.csv"""
+"""Recreate Tables 3 to 6, 8 and 10 and the mechanism predictions from the per-image results. Output: tables/*.csv"""
 import numpy as np
 import pandas as pd
 from common import ARCHS, KS, ROOT, STAGE3, fmt, interval, metrics, s2, s3, t_interval
@@ -37,21 +37,22 @@ for h, d, x, stat, rule in H:
 save("table4_hypotheses", rows, ["hypothesis", "data", "bootstrap 99% CI", "t 99% CI", "supported", "supported (t)"])
 
 maps = [("FCCE-proj", "FCCE-proj", 8), ("FCCE-inst", "FCCE-inst", 8), ("CF-S", "CF-S", 8), ("CF-T", "CF-T", 8), ("Grad-CAM", "Grad-CAM", 0), ("Supervised lesion probe", "Probe terawasi", 0), ("Random concept weights", "Konsep acak", 8), ("Location prior", "Prior lokasi", 0), ("Randomized head", "Bobot acak", 0)]
-save("table5_lesion_alignment", [[n, *[fmt(interval(s2(a, f"les|DDRSEG|{x}|{k}"))) for a in ARCHS]] for n, x, k in maps], ["map", *ARCHS.values()])
+save("table5_distance", [[x, *[fmt(interval(s2(a, f"knn|{d}|{x}|{0 if x == 'CVE' else 8}")), 2) for a in ARCHS for d in ("MESS", "DDR")]] for x in ("CVE", "FCCE-proj", "FCCE-inst", "CF-S", "CF-T")], ["method", *[f"{n}, {d}" for n in ARCHS.values() for d in ("Messidor-2", "DDR")]])
+save("table6_lesion_alignment", [[n, *[fmt(interval(s2(a, f"les|DDRSEG|{x}|{k}"))) for a in ARCHS]] for n, x, k in maps], ["map", *ARCHS.values()])
 
 rows = []
 for a in ARCHS:
     for k in KS:
         pct = [100 * np.mean(np.nanmean(knn(a, d, k), 1)) / np.mean(np.nanmean(s2(a, f"knn|{d}|FCCE-inst|{k}"), 1)) for d in ("MESS", "DDR")]
         rows.append([ARCHS[a], k, *[f"{p:.1f}%" for p in pct], fmt(interval(les(a, "CF-T", k, ky=k))), fmt(t_interval(les(a, "CF-T", k, ky=k)))])
-save("table6_realism_vs_alignment", rows, ["model", "K", "distance, Messidor-2", "distance, DDR", "lesion AUROC difference", "t interval"])
+save("table8_realism_vs_alignment", rows, ["model", "K", "distance, Messidor-2", "distance, DDR", "lesion AUROC difference", "t interval"])
 
 rows = []
 for a in ARCHS:
     for k in KS:
         pc = s3(a, f"auc|probe konsep|{k}")
         rows.append([ARCHS[a], k, fmt(interval(s3(a, "probe|0") - pc)), fmt(interval(pc - s3(a, f"auc|FCCE-inst|{k}")))])
-save("table7_information_loss", rows, ["model", "K", "basis loss", "weighting loss"])
+save("table10_information_loss", rows, ["model", "K", "basis loss", "weighting loss"])
 
 rows = []
 for a in ARCHS:

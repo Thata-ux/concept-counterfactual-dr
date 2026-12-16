@@ -23,27 +23,32 @@ ax.text(4,100,'Explanation pipeline',weight='bold',fontsize=9,va='top');y,h=64,2
 box(4,y,33,h,'Classifier','EyePACS, split by patient\nResNet-50 (primary)\nDenseNet-121\n5 seeds each\nGAP + linear layer')
 box(43,y,31,h,'Concepts','NMF on last\nconvolutional layer\nK = 8 (primary)\nK = 5, 16, 32\n(robustness)')
 box(80,y,46,h,'Counterfactuals','FCCE-proj: projection\nFCCE-inst: centroid direction\nCF-S: exact, source statistics\nCF-T: exact, unlabelled\ntarget statistics',fc='#e9f1fc',ec='#257de0')
-box(133,80,53,13,'Realism','Distance to real images');box(133,64,53,13,'Lesion alignment','AUROC against lesion masks')
-arr((37,77.5),(43,77.5));arr((74,77.5),(80,77.5));arr((126,80),(133,86.2));arr((126,75),(133,68.8))
+
+for yy,t,b in ((79.2,'Realism','Distance to real images\nMessidor-2, DDR grading'),(63.6,'Lesion alignment','AUROC against lesion masks\nDDR segmentation')):
+    ax.add_patch(FancyBboxPatch((133,yy),53,14.2,boxstyle='round,pad=0,rounding_size=1.6',fc='#f4f6f9',ec='#8a94a3',lw=.8)); ax.text(159.5,yy+12.4,t,ha='center',va='top',weight='bold',fontsize=8); ax.text(159.5,yy+8.2,b,ha='center',va='top',fontsize=7.2,linespacing=1.25)
+arr((37,77.5),(43,77.5));arr((74,77.5),(80,77.5));arr((126,80),(133,86.2));arr((126,75),(133,70.2))
 ax.text(4,53,'Study stages',weight='bold',fontsize=9,va='top');y,h=17,29
 box(4,y,54,h,'Stage 1: exploratory pilot','APTOS 2019, IDRiD\nResNet-50, 3 seeds\n\nForms the hypotheses\nResults reported as exploratory',ls='--')
 box(68,y,54,h,'Stage 2: confirmation','Messidor-2, DDR grading,\nDDR segmentation\n\nFive prespecified hypotheses\n(H1–H5), 99% CI',fc='#e9f1fc',ec='#257de0')
-box(132,y,54,h,'Stage 3: mechanism','DDR segmentation\nProposition on evidence maps\n\nTwo predictions (M1, M2), 97.5% CI\nLoss of lesion information')
+box(132,y,54,h,'Stage 3: mechanism','DDR segmentation\nProposition on evidence maps\n\nTwo predictions (M1, M2), 97.5% CI\nComparison with lesion probes')
 arr((58,31.5),(68,31.5));arr((122,31.5),(132,31.5));save(f,'Figure_1')
 # ---------- Figure 2
 import cv2
 D = np.load(ROOT / 'results/figure2_idrid.npz')
-cw = 44; H = 3 * (cw + 5.5) + 7; f = plt.figure(figsize=(190 * mm, H * mm))
+cw = 44; H = 3 * (cw + 5.5) + 16; f = plt.figure(figsize=(190 * mm, H * mm))
 for r in range(3):
     for c, (t, k) in enumerate((('Image and lesion masks', None), ('Grad-CAM', 'Grad-CAM'), ('FCCE-inst', 'FCCE-inst'), ('CF-T', 'CF-T'))):
         x, y = 6 + c * (cw + 2), H - 6 - (r + 1) * cw - r * 5.5
         a = f.add_axes([x / 190, y / H, cw / 190, cw / H]); a.imshow(D['image'][r], interpolation='lanczos')
         if k:
-            a.imshow(cv2.resize(np.maximum(D['map_' + k][r], 0).astype(np.float32), (512, 512)), cmap='magma', alpha=.5)
+            m = cv2.resize(np.maximum(D['map_' + k][r], 0).astype(np.float32), (512, 512)); inside = D['image'][r].max(2) > 15
+            m = np.where(inside, (m - m[inside].min()) / max(np.ptp(m[inside]), 1e-9), np.nan); hm = a.imshow(m, cmap='magma', alpha=.5, vmin=0, vmax=1)
             f.text((x + cw / 2) / 190, (y - 2.3) / H, f"AUROC {D['auc_' + k][r]:.2f}", ha='center', va='center', fontsize=7.5)
-        a.contour(D['mask'][r], [.5], colors='cyan', linewidths=.35); a.axis('off')
+        a.contour(D['mask'][r], [.5], colors='cyan', linewidths=.3); a.axis('off')
         if r == 0: f.text((x + cw / 2) / 190, (H - 3) / H, t, ha='center', va='center', weight='bold', fontsize=8)
         if c == 0: f.text(2.6 / 190, (y + cw / 2) / H, 'abc'[r], weight='bold', fontsize=9, ha='center', va='center')
+bar = f.add_axes([60 / 190, 5.2 / H, 110 / 190, 2 / H]); cb = f.colorbar(plt.cm.ScalarMappable(plt.Normalize(0, 1), 'magma'), cax=bar, orientation='horizontal'); cb.set_ticks([0, 1], labels=['Lowest', 'Highest']); cb.outline.set_linewidth(.4); cb.ax.tick_params(labelsize=7.5, length=0, pad=1.5)
+f.text(57 / 190, 6.2 / H, 'Evidence for referable DR (within map)', ha='right', va='center', fontsize=7.5)
 save(f, 'Figure_2')
 # ---------- Figure 3
 f,ax=plt.subplots(figsize=(140*mm,92*mm));ax.axhspan(-.02,.02,color='#f0f2f5',lw=0,zorder=0);ax.axhline(0,color='#999999',lw=.7,zorder=1)

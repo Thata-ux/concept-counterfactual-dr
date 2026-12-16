@@ -1,0 +1,41 @@
+model,counterfactual,data,distance,feature change,density,coverage,lesion AUROC
+ResNet-50,FCCE-inst,MESS,5.492,6.443,0.672,0.291,0.77
+ResNet-50,FCCE-inst,DDR,5.814,5.748,0.487,0.267,0.77
+ResNet-50,CF-S,MESS,5.357,7.337,0.658,0.256,0.767
+ResNet-50,CF-S,DDR,5.747,6.677,0.545,0.241,0.767
+ResNet-50,CF-T,MESS,5.242,7.637,0.707,0.261,0.768
+ResNet-50,CF-T,DDR,5.676,6.603,0.543,0.243,0.768
+ResNet-50,gamma 0,MESS,5.554,8.081,0.55,0.278,0.768
+ResNet-50,gamma 0,DDR,6.062,6.99,0.461,0.262,0.768
+ResNet-50,gamma 0.25,MESS,5.355,7.767,0.676,0.279,0.768
+ResNet-50,gamma 0.25,DDR,5.844,6.69,0.544,0.263,0.768
+ResNet-50,gamma 4,MESS,5.35,7.824,0.527,0.22,0.764
+ResNet-50,gamma 4,DDR,5.716,6.905,0.378,0.201,0.764
+ResNet-50,gamma 16,MESS,5.457,8.0,0.437,0.194,0.762
+ResNet-50,gamma 16,DDR,5.808,7.161,0.293,0.176,0.762
+ResNet-50,without sigma^2,MESS,6.105,8.986,0.351,0.2,0.77
+ResNet-50,without sigma^2,DDR,5.98,7.091,0.473,0.202,0.77
+ResNet-50,predicted labels,MESS,5.221,7.426,0.798,0.263,0.768
+ResNet-50,predicted labels,DDR,5.664,6.525,0.577,0.247,0.768
+ResNet-50,reference labels,MESS,5.196,7.625,0.776,0.266,0.768
+ResNet-50,reference labels,DDR,5.674,6.536,0.582,0.248,0.768
+DenseNet-121,FCCE-inst,MESS,5.319,7.416,0.479,0.217,0.745
+DenseNet-121,FCCE-inst,DDR,5.311,7.294,0.287,0.193,0.745
+DenseNet-121,CF-S,MESS,4.588,9.062,0.672,0.183,0.752
+DenseNet-121,CF-S,DDR,4.575,8.696,0.497,0.147,0.752
+DenseNet-121,CF-T,MESS,4.524,10.402,0.66,0.173,0.752
+DenseNet-121,CF-T,DDR,4.528,8.833,0.509,0.146,0.752
+DenseNet-121,gamma 0,MESS,4.868,9.263,0.614,0.212,0.744
+DenseNet-121,gamma 0,DDR,4.933,8.621,0.462,0.193,0.744
+DenseNet-121,gamma 0.25,MESS,4.642,9.592,0.688,0.216,0.751
+DenseNet-121,gamma 0.25,DDR,4.707,8.581,0.53,0.185,0.751
+DenseNet-121,gamma 4,MESS,4.671,11.394,0.521,0.102,0.748
+DenseNet-121,gamma 4,DDR,4.552,9.389,0.345,0.081,0.748
+DenseNet-121,gamma 16,MESS,4.811,11.875,0.426,0.073,0.746
+DenseNet-121,gamma 16,DDR,4.634,9.735,0.259,0.057,0.746
+DenseNet-121,without sigma^2,MESS,5.026,11.102,0.49,0.152,0.751
+DenseNet-121,without sigma^2,DDR,4.594,8.975,0.491,0.135,0.751
+DenseNet-121,predicted labels,MESS,4.434,9.652,0.755,0.186,0.752
+DenseNet-121,predicted labels,DDR,4.524,8.654,0.523,0.152,0.752
+DenseNet-121,reference labels,MESS,4.451,10.034,0.724,0.185,0.752
+DenseNet-121,reference labels,DDR,4.537,8.538,0.519,0.154,0.752
