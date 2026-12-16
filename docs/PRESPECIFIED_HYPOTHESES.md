@@ -1,6 +1,6 @@
 # Prespecified hypotheses (translated from notebook 02)
 
-The hypotheses, thresholds and primary analysis were written into the notebook before the confirmation data were analysed. They were **not** registered publicly.
+The hypotheses, thresholds and primary analysis were written into the notebook before the confirmation data were analysed. They were **not** registered publicly. The notebook version that contains them was saved on Kaggle on 15 December 2026, when the confirmatory run was started.
 
 **Primary analysis:** ResNet-50, K = 8, five seeds. Two-level bootstrap over seeds and images, 99% confidence intervals (Bonferroni correction for five hypotheses).
 
