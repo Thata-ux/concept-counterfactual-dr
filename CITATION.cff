@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article."
-title: "More realistic but not better localized: code and results"
-version: "1.1"
+title: "More realistic does not mean better localized: code and results"
+version: "1.2.0"
 type: software
 license: MIT
 authors:   # replace with the four author names before release
