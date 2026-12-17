@@ -4,5 +4,19 @@ title: "More realistic does not mean better localized: code and results"
 version: "1.2.0"
 type: software
 license: MIT
-authors:   # replace with the four author names before release
-  - name: "The authors"
+authors:
+  - given-names: Fahlul
+    family-names: Rizki
+    orcid: "https://orcid.org/0000-0002-4550-0688"
+    affiliation: Aisyah University
+  - given-names: Tahta Herdian
+    family-names: Andika
+    orcid: "https://orcid.org/0000-0001-7009-6114"
+    affiliation: Aisyah University
+  - given-names: Rizkysari
+    family-names: Meimaharani
+    affiliation: Muria Kudus University
+  - given-names: Ambar Aditya
+    family-names: Putra
+    affiliation: Institute of Informatics and Business Darmajaya
+repository-code: "https://github.com/Thata-ux/concept-counterfactual-dr"
